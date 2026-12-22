@@ -5,6 +5,8 @@ import re
 from datetime import datetime, timezone, timedelta
 from typing import Optional
 
+from agent.profiles import active as _profile
+
 # ── Date-age gate ─────────────────────────────────────────────────────────────
 # Jobs with a parseable date_posted older than this are rejected outright.
 MAX_JOB_AGE_HOURS = 24
@@ -101,12 +103,7 @@ def age_tier(job: dict) -> str:
 
 
 # ── Track B signals ───────────────────────────────────────────────────────────
-TRACK_B_SIGNALS: list[str] = [
-    "llm", "rag", "bedrock", "genai", "generative ai", "langchain",
-    "vector database", "embeddings", " mcp ", "openai", "prompt engineering",
-    "huggingface", "hugging face", "fine-tuning", "finetuning",
-    "anthropic", "claude", "gpt", "llama", "mistral",
-]
+TRACK_B_SIGNALS = _profile.TRACK_B_SIGNALS
 
 # ── Title-level rejections ────────────────────────────────────────────────────
 REJECT_TITLE_KEYWORDS: list[str] = [
@@ -116,29 +113,7 @@ REJECT_TITLE_KEYWORDS: list[str] = [
 ]
 
 # ── Title must contain ≥1 of these ───────────────────────────────────────────
-REQUIRED_TECH_SIGNALS: frozenset[str] = frozenset([
-    "software",
-    "full stack", "fullstack", "full-stack",
-    "frontend", "front-end", "front end",
-    "backend", "back-end", "back end",
-    "java",
-    "javascript", "typescript",
-    "python",
-    "node.js", "nodejs", " node ",
-    "react", "angular", "vue",
-    "aws", "azure", "gcp",
-    "web developer", "web engineer",
-    "api developer", "api engineer",
-    "cloud engineer", "cloud developer",
-    "llm", " rag ", "genai", "generative ai", "langchain",
-    "machine learning", "deep learning", "ml engineer",
-    "ai engineer", "applied ai",
-    ".net", "dotnet", "c# developer",
-    "devops", " sre ",
-    "data engineer", "mlops",
-    "mobile developer", " ios ", "android developer",
-    "platform engineer", "site reliability",
-])
+REQUIRED_TECH_SIGNALS = _profile.REQUIRED_TECH_SIGNALS
 
 GARBAGE_TITLE_PATTERNS: list[str] = [
     "job search services", "select country", "locationplus",
@@ -147,24 +122,9 @@ GARBAGE_TITLE_PATTERNS: list[str] = [
 ]
 
 # ── Scoring weights ───────────────────────────────────────────────────────────
-TARGET_A_ROLES: list[str] = [
-    "full stack engineer", "full stack java developer",
-    "fullstack engineer", "node.js developer", "nodejs developer",
-    "backend developer", "java developer", "aws engineer",
-    "react developer", "angular developer", "backend engineer",
-    "software engineer", "software developer",
-]
-TARGET_B_ROLES: list[str] = [
-    "full stack ai engineer", "genai engineer", "llm engineer",
-    "rag engineer", "applied ai engineer", "ai engineer",
-    "ml engineer", "machine learning engineer",
-]
-STACK_KEYWORDS: list[str] = [
-    "typescript", "react", "node", "spring boot", "springboot",
-    "aws", "kafka", "docker", "kubernetes", "k8s",
-    "microservice", "graphql", "redis", "postgresql", "postgres",
-    "mongodb", "terraform", "ci/cd", "rest api", "grpc",
-]
+TARGET_A_ROLES = _profile.TARGET_A_ROLES
+TARGET_B_ROLES = _profile.TARGET_B_ROLES
+STACK_KEYWORDS = _profile.STACK_KEYWORDS
 
 _YOE_HIGH = re.compile(r"\b(10|1[1-9]|[2-9]\d)\+?\s*(?:years?|yrs?)", re.I)
 _YOE_LOW  = re.compile(r"\b[0-3]\+?\s*(?:years?|yrs?)\s+(?:of\s+)?experience", re.I)

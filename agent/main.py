@@ -1,6 +1,6 @@
 """
 Job Discovery Agent — standalone process.
-Scrapes all 13 keywords across all sources every 15 minutes.
+Scrapes every keyword in the active JOB_PROFILE across all sources every 15 minutes.
 
 Performance notes:
   • httpx scrapers run first (no Playwright overhead), all keywords concurrently.
@@ -27,6 +27,7 @@ from db.database import (
     init_db, insert_jobs, save_run,
     get_new_jobs_since_run, purge_old_jobs, update_age_tiers,
 )
+from agent.profiles import active as _profile
 from agent.classifier import classify, score, should_reject
 from agent.description_fetcher import fetch_descriptions
 from agent.keyword_expander import expand, log_expansion
@@ -42,28 +43,11 @@ from agent.scrapers.insight  import InsightScraper
 from agent.scrapers.tek      import TekScraper
 from agent.scrapers.apex     import ApexScraper
 
-# All keywords — every run scrapes all 13
-ALL_KEYWORDS: list[str] = [
-    # Track A
-    "Full Stack Engineer",
-    "Full Stack Java Developer",
-    "Node.js Developer",
-    "Backend Developer",
-    "Java Developer",
-    "AWS Engineer",
-    "React Developer",
-    "Angular Developer",
-    "Software Engineer",
-    # Track B
-    "Full Stack AI Engineer",
-    "GenAI Engineer",
-    "LLM Engineer",
-    "RAG Engineer",
-    "Applied AI Engineer",
-]
+# Keywords come from the active JOB_PROFILE
+ALL_KEYWORDS: list[str] = _profile.ALL_KEYWORDS
 
 API_URL         = os.getenv("API_URL", "http://localhost:8000")
-INTERNAL_SECRET = os.getenv("INTERNAL_SECRET", "job-discovery-internal-2024")
+INTERNAL_SECRET = os.environ["INTERNAL_SECRET"]
 
 FAST_SCRAPERS = [LinkedInScraper(), KforceScraper(), InsightScraper(),
                  TekScraper(), ApexScraper()]
@@ -233,7 +217,7 @@ async def run_discovery() -> None:
         "jobs_found":   len(processed),
         "jobs_new":     jobs_new,
         "keyword_a":    ALL_KEYWORDS[0],
-        "keyword_b":    ALL_KEYWORDS[8],
+        "keyword_b":    ALL_KEYWORDS[_profile.KEYWORD_B_INDEX],
         "errors":       "; ".join(all_errors[:10]) if all_errors else "",
         "source_stats": stats,
         "source_yields": {k: v["jobs_found"] for k, v in stats.items()},

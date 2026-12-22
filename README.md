@@ -35,6 +35,20 @@
 
 ---
 
+## Search Profiles
+
+One codebase covers three job searches. Pick one with `JOB_PROFILE` in `.env`, or pass it to the start script.
+
+| Profile | Roles |
+|---------|-------|
+| `general` (default) | Full stack, backend, cloud and AI engineering |
+| `mobile` | Android, iOS, React Native, Flutter |
+| `fde` | Forward deployment, solutions and implementation engineering |
+
+Keywords and scoring lists live in `agent/profiles/`. Each profile keeps its own SQLite file.
+
+---
+
 ## Getting Started
 
 ```bash
@@ -45,8 +59,9 @@ cd job-discovery
 # Setup (installs all dependencies)
 ./setup.sh
 
-# Run
+# Run (general by default)
 ./start.sh
+./start.sh mobile
 ```
 
 Open **http://localhost:3000**

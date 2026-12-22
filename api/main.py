@@ -25,7 +25,7 @@ from db.database import (
 )
 from agent.health_monitor import get_source_health
 
-INTERNAL_SECRET = os.getenv("INTERNAL_SECRET", "job-discovery-internal-2024")
+INTERNAL_SECRET = os.environ["INTERNAL_SECRET"]
 
 
 # ── WebSocket connection manager ────────────────────────────────────────────

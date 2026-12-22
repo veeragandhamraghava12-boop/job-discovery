@@ -1,3 +1,4 @@
+import os
 import hashlib
 import json
 import sqlite3
@@ -7,7 +8,7 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Optional
 
-DB_PATH = Path(__file__).parent.parent / "jobs.db"
+DB_PATH = Path(os.getenv("DATABASE_PATH") or Path(__file__).parent.parent / f"jobs-{os.getenv('JOB_PROFILE', 'general').strip().lower()}.db")
 
 
 @contextmanager

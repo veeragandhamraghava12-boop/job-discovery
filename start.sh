@@ -2,6 +2,13 @@
 set -e
 cd "$(dirname "$0")"
 
+if [ ! -f .env ]; then
+  sed "s/your-secret-here/$(openssl rand -hex 24)/" .env.example > .env
+  echo "Created .env with a random INTERNAL_SECRET"
+fi
+
+[ -n "$1" ] && export JOB_PROFILE="$1"   # ./start.sh mobile
+
 source .venv/bin/activate
 
 # Free ports if already occupied

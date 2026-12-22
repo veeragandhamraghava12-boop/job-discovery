@@ -3,24 +3,11 @@ Keyword expander — when a keyword yields < 5 jobs, auto-expand to related term
 """
 from datetime import datetime, timezone
 
+from agent.profiles import active as _profile
 from db.database import get_conn
 
 # Expansion map: primary term → list of related alternatives
-_EXPANSIONS: dict[str, list[str]] = {
-    "full stack engineer":      ["Full Stack Developer", "Software Engineer Full Stack"],
-    "full stack java developer":["Java Full Stack Engineer", "Java Full Stack Developer"],
-    "node.js developer":        ["NodeJS Engineer", "Node Developer", "NodeJS Developer"],
-    "backend developer":        ["Backend Engineer", "Server Side Developer"],
-    "java developer":           ["Java Engineer", "Java Software Engineer", "Spring Boot Developer"],
-    "aws engineer":             ["Cloud Engineer AWS", "AWS Developer", "AWS Solutions Engineer"],
-    "react developer":          ["React Engineer", "React.js Developer", "Frontend React Developer"],
-    "angular developer":        ["Angular Engineer", "Frontend Angular Developer"],
-    "full stack ai engineer":   ["AI Software Engineer", "ML Engineer Full Stack"],
-    "genai engineer":           ["Generative AI Engineer", "AI Engineer", "LLM Application Engineer"],
-    "llm engineer":             ["AI Engineer", "ML Engineer", "Large Language Model Engineer"],
-    "rag engineer":             ["AI Engineer", "Vector Search Engineer"],
-    "applied ai engineer":      ["Machine Learning Engineer", "AI Software Engineer"],
-}
+_EXPANSIONS: dict[str, list[str]] = _profile.EXPANSIONS
 
 
 def expand(keyword: str) -> list[str]:
